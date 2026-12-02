@@ -3,22 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Blogs - MyOpenClawAgent | Insights on AI agents, Google Workspace, and web browsing">
+    <meta name="description" content="Blogs - MyOpenClawAgent | Insights on AI agents, agent skills, Google Workspace, and web browsing">
     <meta name="author" content="Josh Holtz">
     <title>Blogs | MyOpenClawAgent</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://myopenclawagent.com/blog.html">
+    <meta property="og:url" content="https://myopenclawagent.com/blog">
     <meta property="og:title" content="Blogs | MyOpenClawAgent">
-    <meta property="og:description" content="Insights on AI agents, Google Workspace, and web browsing">
+    <meta property="og:description" content="Insights on AI agents, agent skills, Google Workspace, and web browsing">
     <meta property="og:image" content="https://myopenclawagent.com/img/og-preview.png">
     <meta property="og:site_name" content="MyOpenClawAgent">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Blogs | MyOpenClawAgent">
-    <meta name="twitter:description" content="Insights on AI agents, Google Workspace, and web browsing">
+    <meta name="twitter:description" content="Insights on AI agents, agent skills, Google Workspace, and web browsing">
     <meta name="twitter:image" content="https://myopenclawagent.com/img/og-preview.png">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
+    <link rel="alternate" type="text/plain" title="Blog (LLM Text)" href="/blog.txt">
     <link rel="stylesheet" href="/css/styles.css">
     <style>
         .blog-section {
@@ -112,7 +114,8 @@
             margin-bottom: 0.5rem;
         }
         .accordion-body pre {
-            background: #1e1e1e;
+            background: #141414;
+            border: 1px solid #333;
             color: #d4d4d4;
             padding: 1.25rem;
             border-radius: 8px;
@@ -120,6 +123,12 @@
             margin: 1rem 0;
             font-size: 0.85rem;
             line-height: 1.6;
+        }
+        .accordion-body pre code {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: inherit;
         }
         .pro-tip {
             background: rgba(255, 107, 74, 0.15);
@@ -160,6 +169,9 @@
             color: #ffc107;
             margin-top: 0 !important;
         }
+        .warning-box ul {
+            margin-bottom: 0 !important;
+        }
         code {
             background: #2a2a2a;
             padding: 2px 8px;
@@ -167,13 +179,27 @@
             font-size: 0.9em;
         }
     </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0E3GNMSR2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-L0E3GNMSR2');
+    </script>
+
+    <!-- Google AdSense verification -->
+    <meta name="google-adsense-account" content="ca-pub-4263943400169324">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4263943400169324"
+         crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="app-container">
         <!-- Header -->
         <header class="header">
             <div class="header-content">
-                <a href="index.html" class="logo">
+                <a href="/" class="logo">
                     <span class="logo-icon">🤖</span>
                     <span class="logo-text">MyOpenClawAgent</span>
                 </a>
@@ -183,11 +209,11 @@
                     <span></span>
                 </button>
                 <nav class="nav" id="main-nav">
-                    <a href="index.html#power" class="nav-link">Power</a>
-                    <a href="blog.html" class="nav-link">Blogs</a>
-                    <a href="use-cases.html" class="nav-link">Use Cases</a>
-                    <a href="index.html#capabilities" class="nav-link">Capabilities</a>
-                    <a href="index.html#contact" class="nav-link btn-primary">Get Started</a>
+                    <a href="/#power" class="nav-link">Power</a>
+                    <a href="/blog" class="nav-link">Blogs</a>
+                    <a href="/use-cases" class="nav-link">Use Cases</a>
+                    <a href="/#capabilities" class="nav-link">Capabilities</a>
+                    <a href="/#explore" class="nav-link btn-primary">Explore</a>
                 </nav>
             </div>
         </header>
@@ -197,7 +223,7 @@
             <div class="container">
                 <h1>📋 Blogs</h1>
                 <p>Insights and best practices for running AI agents</p>
-                <a href="index.html" class="btn btn-secondary" style="margin-top: 1rem;">← Back to Home</a>
+                <a href="/" class="btn btn-secondary" style="margin-top: 1rem;">← Back to Home</a>
             </div>
         </section>
 
@@ -206,7 +232,7 @@
             <div class="container" style="max-width: 800px;">
                 
                 <!-- Blog 1: GOG.md -->
-                <div class="blog-section">
+                <div class="blog-section" id="blog-gog">
                     <h2 class="blog-section-title">📧 GOG.md — Google Workspace for AI Agents</h2>
                     <p class="blog-section-date">Best practices for integrating Google Workspace with AI agents</p>
                     
@@ -214,7 +240,7 @@
                         One of the most powerful integrations for any AI agent is <strong>Google Workspace</strong> — Gmail, Calendar, Drive, and more. But having the integration isn't enough: you need proper configuration to make it work reliably.
                     </p>
                     
-                    <div class="accordion">
+                    <div class="accordion" id="accordion-gog">
                         <div class="accordion-header" onclick="toggleAccordion(this)">
                             <div class="accordion-title">
                                 <span>📧</span>
@@ -282,7 +308,7 @@ gog drive search <span style="color: #ce9178;">"filename"</span> --max 10</code>
                 <hr style="border: none; border-top: 1px solid #333; margin: 3rem 0;">
                 
                 <!-- Blog 2: Web Browsing -->
-                <div class="blog-section">
+                <div class="blog-section" id="blog-web-browsing">
                     <h2 class="blog-section-title">🕸️ Web Browsing Philosophy & Best Practices</h2>
                     <p class="blog-section-date">Why VPS deployment fails and how sandboxed browsing improves security</p>
                     
@@ -290,7 +316,7 @@ gog drive search <span style="color: #ce9178;">"filename"</span> --max 10</code>
                         One of the most common questions is: <strong>"Can I run OpenClaw on a VPS and use web browsing?"</strong> The answer is yes, but web browsing will likely fail. Here's why — and why the sandboxed approach is actually a security feature.
                     </p>
                     
-                    <div class="accordion">
+                    <div class="accordion" id="accordion-web-browsing">
                         <div class="accordion-header" onclick="toggleAccordion(this)">
                             <div class="accordion-title">
                                 <span>🕸️</span>
@@ -382,6 +408,116 @@ gog drive search <span style="color: #ce9178;">"filename"</span> --max 10</code>
                     </div>
                 </div>
 
+                <hr style="border: none; border-top: 1px solid #333; margin: 3rem 0;">
+
+                <!-- Blog 3: Agent Skills -->
+                <div class="blog-section" id="blog-agent-skills">
+                    <h2 class="blog-section-title">🧩 So, what even is an agent SKILL anyway?</h2>
+                    <p class="blog-section-date">What agent skills are, how progressive disclosure works, why they matter, and how many skills you should load before routing breaks down</p>
+
+                    <p class="blog-section-desc">
+                        Everyone talks about giving AI agents tools, memory, and autonomy — yet one of the biggest levers behind reliable agent behavior is a surprisingly simple markdown file: <strong><code>SKILL.md</code></strong>. Here's what an agent skill actually is, what it does behind the scenes, why it makes agents dramatically more dependable, and the practical ceiling on how many skills you should keep active at once.
+                    </p>
+
+                    <div class="accordion" id="accordion-agent-skills">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <span>🧩</span>
+                                <div>
+                                    <h3>So, what even is an agent SKILL anyway?</h3>
+                                    <p>Understanding SKILL.md, progressive disclosure, benefits, and recommended skill limits for accurate routing</p>
+                                </div>
+                            </div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>What an Agent Skill Actually Is</h4>
+                                <p>
+                                    An <strong>agent skill</strong> is a self-contained, reusable capability package that teaches an AI agent <em>when</em> to handle a specific type of task and <em>how</em> to execute it reliably. Instead of stuffing every workflow, CLI quirk, and company guardrail into one massive system prompt, you package each repeatable workflow into its own folder anchored by a <code>SKILL.md</code> file.
+                                </p>
+                                <p>
+                                    Think of a model as a smart generalist hire, tools/APIs as the software on their laptop, and <strong>skills as their standard operating procedures (SOPs)</strong>. A typical skill folder looks like this:
+                                </p>
+                                <pre><code>my-email-triage-skill/
+├── SKILL.md          # YAML metadata (name + description) + step-by-step instructions
+├── references/       # Optional docs, checklists, or API edge cases loaded on demand
+└── scripts/          # Optional helper scripts the agent can run deterministically</code></pre>
+                                <p>
+                                    At the top of <code>SKILL.md</code> sits a short YAML frontmatter block containing a <code>name</code> and a <code>description</code>, followed by Markdown instructions covering workflow steps, tool conventions, and safety rules.
+                                </p>
+
+                                <h4>What Skills Do Under the Hood (Progressive Disclosure)</h4>
+                                <p>
+                                    If you dumped 25 full SOP manuals into the model's context window on every single chat turn, you'd burn thousands of tokens before the user even typed "hi" — and the model's attention would degrade ("context rot"). Agent frameworks like OpenClaw avoid this through <strong>progressive disclosure</strong>:
+                                </p>
+                                <ol>
+                                    <li><strong>Layer 1 — Lightweight Discovery:</strong> At startup, the runtime injects only the short YAML metadata (<code>name</code> and <code>description</code>) for each available skill into the system prompt — typically around 50–100 tokens per skill.</li>
+                                    <li><strong>Layer 2 — On-Demand Activation:</strong> When your request matches a skill's description, the agent routes to that skill and reads the full <code>SKILL.md</code> instructions into context.</li>
+                                    <li><strong>Layer 3 — Deep References &amp; Scripts:</strong> Supporting files in <code>references/</code> or <code>scripts/</code> are only read or executed if the workflow actually reaches that step.</li>
+                                </ol>
+
+                                <pre><code>---
+name: meeting-scheduler
+description: Coordinate, reschedule, or confirm calendar meetings via gog CLI across time zones. Use when scheduling calls or checking availability; do not use for general email triage.
+---
+
+# Meeting Scheduler Rules
+1. Query live availability with `gog calendar events`.
+2. Propose time ranges in each attendee's IANA timezone.
+3. Always notify all invited attendees via email after creating or changing an event.</code></pre>
+
+                                <h4>Why Skills Are So Useful</h4>
+                                <ul>
+                                    <li><strong>No re-explaining context:</strong> Domain rules, exact CLI flags (like <code>--reply-to-message-id</code>), and approval gates persist across every session instead of being re-typed in prompts.</li>
+                                    <li><strong>Leaner, sharper context windows:</strong> Unused workflows stay out of active working memory until needed, preserving reasoning quality for the actual problem.</li>
+                                    <li><strong>Deterministic reliability:</strong> Pairing plain-English guardrails with small helper scripts reduces hallucinated commands and missed edge cases.</li>
+                                    <li><strong>Portability and version control:</strong> Because skills are just files in a directory, you can commit them to Git, review changes in PRs, and reuse them across projects or teammates.</li>
+                                    <li><strong>Built-in safety boundaries:</strong> A skill can explicitly require draft mode, read-only checks, or human sign-off before external actions run.</li>
+                                </ul>
+
+                                <h4>How Many Skills Should You Have? (Reducing Misidentification)</h4>
+                                <p>
+                                    Because progressive disclosure keeps each skill's startup footprint small, it's tempting to install 50 or 100 skills and let the agent sort it out. In practice, <strong>routing accuracy drops well before you hit raw context limits</strong>.
+                                </p>
+                                <p>
+                                    Every skill you keep enabled adds another candidate to the agent's routing table. As that list grows, three failure modes appear:
+                                </p>
+                                <ul>
+                                    <li><strong>Skill misidentification (semantic overlap):</strong> When two skills cover adjacent territory — say, a <em>Gmail helper</em>, a <em>Customer outreach</em> skill, and a <em>Meeting negotiator</em> — the model struggles to pick the right one, triggers the wrong playbook, or skips skills altogether.</li>
+                                    <li><strong>Prompt budget truncation:</strong> Runtimes cap how much skill metadata goes into the system prompt. For example, OpenClaw enforces <code>maxSkillsPromptChars</code> (defaulting to 30,000 characters); once you exceed it, skills at the end of the alphabetical list can be silently dropped from discovery.</li>
+                                    <li><strong>Monolith bleed &amp; tool drift:</strong> Oversized skills that span unrelated domains or compete across dozens of similar tool schemas increase parameter guessing and instruction drift.</li>
+                                </ul>
+
+                                <div class="warning-box">
+                                    <h4>⚠️ Recommended Active Skill Limits</h4>
+                                    <p>To keep skill identification crisp and avoid routing misfires in a single workspace:</p>
+                                    <ul>
+                                        <li><strong>5–15 active skills (sweet spot):</strong> Ideal for everyday workflows — high routing accuracy, minimal token overhead, and clear boundaries between capabilities.</li>
+                                        <li><strong>Up to ~15–20 skills (manageable ceiling):</strong> Works reliably if every skill has a distinct, single-responsibility scope and non-overlapping description.</li>
+                                        <li><strong>25–30+ model-routed skills (danger zone):</strong> Misidentification rates, hesitation, and silent prompt-budget truncation climb sharply in a flat list unless you scope or gate them.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="pro-tip">
+                                    <h4>💡 How to Scale Beyond 20 Skills Without Misrouting</h4>
+                                    <ul>
+                                        <li><strong>Stick to single responsibility:</strong> One skill should own one clean workflow — avoid "do-everything" monolith skills.</li>
+                                        <li><strong>Write descriptions as routing specs:</strong> State <em>what</em> the skill does, <em>when</em> to trigger it, and explicitly <em>when NOT to use it</em> to separate neighboring skills.</li>
+                                        <li><strong>Scope skills by workspace/project:</strong> Keep 5–10 core skills global and mount specialized skills only inside the repositories or environments where they belong.</li>
+                                        <li><strong>Gate rare or risky skills manually:</strong> Set frontmatter flags like <code>disable-model-invocation: true</code> for workflows you only want triggered via explicit slash commands (<code>/skill-name</code>), removing them from autonomous routing noise.</li>
+                                        <li><strong>Prune and merge regularly:</strong> Whenever two skills fight over the same prompt, merge them or sharpen their boundary before adding another.</li>
+                                    </ul>
+                                </div>
+
+                                <blockquote>
+                                    "A great agent setup isn't measured by how many skills you've installed — it's measured by how reliably the right skill fires on the first try."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -389,7 +525,7 @@ gog drive search <span style="color: #ce9178;">"filename"</span> --max 10</code>
         <footer class="footer">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <a href="index.html" class="logo">
+                    <a href="/" class="logo">
                         <span class="logo-icon">🤖</span>
                         <span class="logo-text">MyOpenClawAgent</span>
                     </a>
@@ -397,16 +533,19 @@ gog drive search <span style="color: #ce9178;">"filename"</span> --max 10</code>
                 </div>
                 <div class="footer-col">
                     <h4>Explore</h4>
-                    <a href="index.html#power">The Power</a>
-                    <a href="blog.html">Blogs</a>
-                    <a href="use-cases.html">Use Cases</a>
-                    <a href="index.html#capabilities">Capabilities</a>
+                    <a href="/#power">The Power</a>
+                    <a href="/blog">Blogs</a>
+                    <a href="/use-cases">Use Cases</a>
+                    <a href="/#capabilities">Capabilities</a>
+                    <a href="/privacy">Privacy Policy</a>
                 </div>
                 <div class="footer-col">
                     <h4>Resources</h4>
                     <a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw GitHub</a>
                     <a href="https://openclaw.ai" target="_blank">OpenClaw Website</a>
                     <a href="https://discord.com/invite/clawd" target="_blank">Discord Community</a>
+                    <a href="/llms.txt">llms.txt</a>
+                    <a href="/llms-full.txt">llms-full.txt</a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -418,6 +557,14 @@ gog drive search <span style="color: #ce9178;">"filename"</span> --max 10</code>
 
     <script src="/js/app.js"></script>
     <script>
+        function openAccordion(accordion) {
+            if (!accordion) return;
+            const content = accordion.querySelector('.accordion-content');
+            if (!content) return;
+            content.style.maxHeight = content.scrollHeight + 'px';
+            accordion.classList.add('active');
+        }
+
         function toggleAccordion(header) {
             const accordion = header.parentElement;
             const content = accordion.querySelector('.accordion-content');
@@ -425,10 +572,26 @@ gog drive search <span style="color: #ce9178;">"filename"</span> --max 10</code>
                 content.style.maxHeight = '0';
                 accordion.classList.remove('active');
             } else {
-                content.style.maxHeight = content.scrollHeight + 'px';
-                accordion.classList.add('active');
+                openAccordion(accordion);
             }
         }
+
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.accordion.active .accordion-content').forEach((content) => {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if (target) {
+                    const accordion = target.classList.contains('accordion') ? target : target.querySelector('.accordion');
+                    if (accordion) openAccordion(accordion);
+                    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+                }
+            }
+        });
     </script>
 </body>
 </html>

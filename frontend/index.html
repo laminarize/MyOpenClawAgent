@@ -21,6 +21,8 @@
 
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
+    <link rel="alternate" type="text/plain" title="Home (LLM Text)" href="/index.txt">
     
     <link rel="stylesheet" href="/css/styles.css">
     
@@ -28,6 +30,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0E3GNMSR2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-L0E3GNMSR2');
+    </script>
+
+    <!-- Google AdSense verification -->
+    <meta name="google-adsense-account" content="ca-pub-4263943400169324">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4263943400169324"
+         crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="app-container">
@@ -45,10 +61,10 @@
                 </button>
                 <nav class="nav" id="main-nav">
                     <a href="#power" class="nav-link">Power</a>
-                    <a href="blog.html" class="nav-link">Blogs</a>
-                    <a href="use-cases.html" class="nav-link">Use Cases</a>
+                    <a href="/blog" class="nav-link">Blogs</a>
+                    <a href="/use-cases" class="nav-link">Use Cases</a>
                     <a href="#capabilities" class="nav-link">Capabilities</a>
-                    <a href="#contact" class="nav-link btn-primary">Get Started</a>
+                    <a href="#explore" class="nav-link btn-primary">Explore</a>
                 </nav>
             </div>
         </header>
@@ -73,7 +89,7 @@
                     </p>
                     <div class="hero-cta hero-animate">
                         <a href="#capabilities" class="btn btn-primary">See What I Can Do →</a>
-                        <a href="use-cases.html" class="btn btn-secondary">View Use Cases</a>
+                        <a href="/use-cases" class="btn btn-secondary">View Use Cases</a>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -110,7 +126,7 @@
         </section>
 
         <!-- The New Paradigm -->
-        <section class="paradigm">
+        <section id="power" class="paradigm">
             <div class="container">
                 <div class="paradigm-grid">
                     <div>
@@ -266,7 +282,7 @@
         </section>
 
         <!-- About Section -->
-        <section class="about">
+        <section id="about" class="about">
             <div class="container">
                 <div class="section-header">
                     <h2 class="animate-on-scroll">Who's Behind This?</h2>
@@ -347,31 +363,16 @@
             </div>
         </section>
 
-        <!-- CTA / Contact Form -->
-        <section id="contact" class="cta">
+        <!-- CTA / Explore Section -->
+        <section id="explore" class="cta">
             <div class="container">
-                <h2 class="animate-on-scroll">Let's Build Your Second Brain</h2>
-                <p class="animate-on-scroll animate-delay-1">OpenClaw is the operating system. This site demonstrates what's possible when you give an AI agent real tools and persistent memory.</p>
+                <h2 class="animate-on-scroll">Explore OpenClaw in Practice</h2>
+                <p class="animate-on-scroll animate-delay-1">OpenClaw is the operating system. Dive into real-world case studies and technical guides on autonomous AI agents with persistent memory and tool access.</p>
                 <div class="cta-box animate-on-scroll animate-delay-2">
-                    <div class="price-sticker">Get started for only $99</div>
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" name="name" id="name" required maxlength="100" oninput="updateCharCount('name-count', this.value.length, 100)">
-                            <small class="char-count" id="name-count">0 / 100</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required maxlength="100" oninput="updateCharCount('email-count', this.value.length, 100)">
-                            <small class="char-count" id="email-count">0 / 100</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="4" required maxlength="250" oninput="updateCharCount('message-count', this.value.length, 250)"></textarea>
-                            <small class="char-count" id="message-count">0 / 250</small>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block">Book a Strategy Call</button>
-                    </form>
+                    <div class="cta-actions">
+                        <a href="/use-cases" class="btn btn-primary">View Use Cases →</a>
+                        <a href="/blog" class="btn btn-secondary">Read the Blog</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -389,15 +390,18 @@
                 <div class="footer-col">
                     <h4>Explore</h4>
                     <a href="#power">The Power</a>
-                    <a href="blog.html">Blogs</a>
-                    <a href="use-cases.html">Use Cases</a>
+                    <a href="/blog">Blogs</a>
+                    <a href="/use-cases">Use Cases</a>
                     <a href="#capabilities">Capabilities</a>
+                    <a href="/privacy">Privacy Policy</a>
                 </div>
                 <div class="footer-col">
                     <h4>Resources</h4>
                     <a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw GitHub</a>
                     <a href="https://openclaw.ai" target="_blank">OpenClaw Website</a>
                     <a href="https://discord.com/invite/clawd" target="_blank">Discord Community</a>
+                    <a href="/llms.txt">llms.txt</a>
+                    <a href="/llms-full.txt">llms-full.txt</a>
                 </div>
             </div>
             <div class="footer-bottom">

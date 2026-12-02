@@ -1,0 +1,37 @@
+# Privacy Policy — MyOpenClawAgent
+
+Canonical URL: https://myopenclawagent.com/privacy
+
+> How MyOpenClawAgent handles analytics, cookies, and advertising
+
+Effective Date: December 1, 2026
+
+## Overview
+
+MyOpenClawAgent (`https://myopenclawagent.com`) is an informational static website operated by Josh Holtz. We do not offer user accounts, logins, or on-site contact forms, and we do not directly collect or sell personal contact records.
+
+## Hosting and Standard Server Logs
+
+This website is hosted on Firebase Hosting (Google LLC). Like most web hosting providers, Firebase Hosting processes standard technical connection data (such as IP address, browser user agent, requested URL, and timestamp) to deliver content securely over HTTPS and protect against abuse.
+
+## Google Analytics (GA4)
+
+We use Google Analytics 4 (GA4) to understand aggregate site traffic, page popularity, and referral sources. Google Analytics may set cookies or read device identifiers and browser information to measure usage patterns.
+
+You can learn more about how Google processes partner-site data at [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites), or opt out via the [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout).
+
+## Advertising and Third-Party Cookies
+
+We may display third-party advertisements (including Google AdSense) on this site to support hosting and content creation:
+
+- Third-party vendors, including Google, use cookies to serve ads based on a visitor's prior visits to this website or other websites.
+- Google's use of advertising cookies enables it and its partners to serve ads to visitors based on their visits to this site and/or other sites on the Internet.
+- You may opt out of personalized advertising by visiting [Google Ads Settings](https://adssettings.google.com) or [Network Advertising Initiative Opt-Out](https://optout.networkadvertising.org/).
+
+## Managing Cookies
+
+You can block or delete cookies at any time through your browser settings. Blocking cookies will not prevent you from reading pages on this site.
+
+## Changes to This Policy
+
+We may update this Privacy Policy as features or monetization partners evolve. Any changes will be reflected on this page with an updated effective date.

@@ -1,2 +1,5 @@
 .env*
 **/ssl/**
+.firebase/
+logs/
+

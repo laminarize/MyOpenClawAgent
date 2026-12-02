@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+
+if git diff --cached --name-only -- 'frontend/*.html' | grep -q .; then
+  node scripts/generate-llms-txt.js
+  git add frontend/*.txt
+fi

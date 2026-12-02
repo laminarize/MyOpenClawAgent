@@ -1,0 +1,217 @@
+# 📋 Blogs — MyOpenClawAgent
+
+Canonical URL: https://myopenclawagent.com/blog
+
+> Insights and best practices for running AI agents
+
+## 📧 GOG.md — Google Workspace for AI Agents
+
+URL: https://myopenclawagent.com/blog#blog-gog
+
+*Best practices for integrating Google Workspace with AI agents*
+
+One of the most powerful integrations for any AI agent is **Google Workspace** — Gmail, Calendar, Drive, and more. But having the integration isn't enough: you need proper configuration to make it work reliably.
+
+### Gmail — Sending Emails
+
+Always use `--reply-to-message-id` when replying to email threads to keep the conversation connected.
+
+```
+# Send email
+gog gmail send --to recipient@example.com --subject "Subject" --body "Message"
+
+# Reply in thread
+gog gmail send --to recipient@example.com --subject "Re: Subject" --body "Reply" --reply-to-message-id <message_id>
+```
+
+### Gmail — Reading Emails
+
+```
+# Search inbox
+gog gmail search "from:someone@example.com is:unread" --max 10
+
+# Get specific message
+gog gmail get <message_id>
+```
+
+### Calendar
+
+> **⚠️ Important**
+>
+> When you create, modify, update, or delete any meeting that has invited attendees, you **MUST** notify all invited attendees via email about the change. Do not assume attendees will see calendar updates automatically.
+
+```
+# List events
+gog calendar events <calendarId> --from 2026-01-01 --to 2026-01-31
+
+# Create event with attendees
+gog calendar create <calendarId> --summary "Meeting" \
+  --from 2026-01-15T10:00 --to 2026-01-15T11:00 \
+  --attendees "email1@example.com,email2@example.com" \
+  --with-meet
+```
+
+### Customer Inquiry Alert
+
+> **⚠️ Important**
+>
+> Any email coming through the website contact form (subject: `NEW WEB CONTACT`) is a **customer inquiry**.
+
+When a new customer inquiry arrives:
+
+1. Read the email content
+2. Send a **Telegram message** to Josh alerting him of the new customer request
+3. Include the customer's name, email, and message summary
+
+### Drive
+
+```
+# Search files
+gog drive search "filename" --max 10
+```
+
+## 🕸️ Web Browsing Philosophy & Best Practices
+
+URL: https://myopenclawagent.com/blog#blog-web-browsing
+
+*Why VPS deployment fails and how sandboxed browsing improves security*
+
+One of the most common questions is: **"Can I run OpenClaw on a VPS and use web browsing?"** The answer is yes, but web browsing will likely fail. Here's why — and why the sandboxed approach is actually a security feature.
+
+### Why VPS Deployment Fails
+
+When you run a browser in a typical server environment (including most VPS setups), it runs in **"headless"** mode — meaning there's no visual display, no window, no graphical interface. The browser operates purely as a background process.
+
+Modern websites are increasingly sophisticated at detecting headless browsers:
+
+- **User-Agent detection:** Identifying browser signatures that indicate automation
+- **JavaScript execution analysis:** Checking for missing DOM features that real browsers have
+- **Behavioral analysis:** Flagging inhuman navigation patterns
+- **Canvas fingerprinting:** Detecting rendering differences in headless vs. regular browsers
+
+> **The Real-World Impact**
+>
+> When websites detect a headless browser, they don't just show an error — they silently:
+>
+> - Return fake or empty data
+> - Redirect to captcha/verification pages
+> - Block your IP temporarily or permanently
+> - Show different pricing or availability than real users see
+
+When OpenClaw runs on your local machine (or a machine with a display), it uses a **full browser with a visual interface** — passing all anti-bot detection.
+
+> "The difference between a headless browser and a full browser is the difference between wearing a disguise and having a real face."
+
+### The Security Advantage
+
+Beyond avoiding detection, there's a **critically important security reason** why OpenClaw uses a sandboxed, isolated browser rather than giving agents direct access to your data.
+
+When you give an AI agent direct access to your email, calendar, file system, or browser profiles, you're creating a **direct attack path** from whatever the agent interacts with back to your sensitive data.
+
+OpenClaw's approach is fundamentally different: it runs a completely separate browser profile with **no access to your credentials**, limited network access, and explicit actions only.
+
+> **💡 Defense in Depth**
+>
+> Think of it like this:
+>
+> - **Direct access** = giving someone your house keys
+> - **OpenClaw's browser** = talking to someone through a video doorbell
+>
+> You can see what they're doing, they can communicate with you, but they can't walk into your house.
+
+### Best Practices
+
+- **Run locally** — on your laptop, desktop, or home server with a display
+- **Avoid VPS** for web browsing tasks (headless = blocked)
+- Let OpenClaw manage its own browser profile
+- Don't share your regular browser profile with OpenClaw
+- Review what sites you're logged into in the OpenClaw browser
+- Consider using dedicated accounts for agent-accessible services
+
+> **💡 The Right Tool for the Job**
+>
+> Web browsing is powerful but not always the best approach:
+>
+> - **Use APIs** when available (faster, more reliable)
+> - **Use CLI tools** for data extraction (gog, gh, etc.)
+> - **Use web fetch** for simple page reads
+> - **Use browser** for complex interactions: forms, logins, dynamic content
+
+## 🧩 So, what even is an agent SKILL anyway?
+
+URL: https://myopenclawagent.com/blog#blog-agent-skills
+
+*What agent skills are, how progressive disclosure works, why they matter, and how many skills you should load before routing breaks down*
+
+Everyone talks about giving AI agents tools, memory, and autonomy — yet one of the biggest levers behind reliable agent behavior is a surprisingly simple markdown file: **`SKILL.md`**. Here's what an agent skill actually is, what it does behind the scenes, why it makes agents dramatically more dependable, and the practical ceiling on how many skills you should keep active at once.
+
+### What an Agent Skill Actually Is
+
+An **agent skill** is a self-contained, reusable capability package that teaches an AI agent *when* to handle a specific type of task and *how* to execute it reliably. Instead of stuffing every workflow, CLI quirk, and company guardrail into one massive system prompt, you package each repeatable workflow into its own folder anchored by a `SKILL.md` file.
+
+Think of a model as a smart generalist hire, tools/APIs as the software on their laptop, and **skills as their standard operating procedures (SOPs)**. A typical skill folder looks like this:
+
+```
+my-email-triage-skill/
+├── SKILL.md          # YAML metadata (name + description) + step-by-step instructions
+├── references/       # Optional docs, checklists, or API edge cases loaded on demand
+└── scripts/          # Optional helper scripts the agent can run deterministically
+```
+
+At the top of `SKILL.md` sits a short YAML frontmatter block containing a `name` and a `description`, followed by Markdown instructions covering workflow steps, tool conventions, and safety rules.
+
+### What Skills Do Under the Hood (Progressive Disclosure)
+
+If you dumped 25 full SOP manuals into the model's context window on every single chat turn, you'd burn thousands of tokens before the user even typed "hi" — and the model's attention would degrade ("context rot"). Agent frameworks like OpenClaw avoid this through **progressive disclosure**:
+
+1. **Layer 1 — Lightweight Discovery:** At startup, the runtime injects only the short YAML metadata (`name` and `description`) for each available skill into the system prompt — typically around 50–100 tokens per skill.
+2. **Layer 2 — On-Demand Activation:** When your request matches a skill's description, the agent routes to that skill and reads the full `SKILL.md` instructions into context.
+3. **Layer 3 — Deep References & Scripts:** Supporting files in `references/` or `scripts/` are only read or executed if the workflow actually reaches that step.
+
+```
+---
+name: meeting-scheduler
+description: Coordinate, reschedule, or confirm calendar meetings via gog CLI across time zones. Use when scheduling calls or checking availability; do not use for general email triage.
+---
+
+# Meeting Scheduler Rules
+1. Query live availability with `gog calendar events`.
+2. Propose time ranges in each attendee's IANA timezone.
+3. Always notify all invited attendees via email after creating or changing an event.
+```
+
+### Why Skills Are So Useful
+
+- **No re-explaining context:** Domain rules, exact CLI flags (like `--reply-to-message-id`), and approval gates persist across every session instead of being re-typed in prompts.
+- **Leaner, sharper context windows:** Unused workflows stay out of active working memory until needed, preserving reasoning quality for the actual problem.
+- **Deterministic reliability:** Pairing plain-English guardrails with small helper scripts reduces hallucinated commands and missed edge cases.
+- **Portability and version control:** Because skills are just files in a directory, you can commit them to Git, review changes in PRs, and reuse them across projects or teammates.
+- **Built-in safety boundaries:** A skill can explicitly require draft mode, read-only checks, or human sign-off before external actions run.
+
+### How Many Skills Should You Have? (Reducing Misidentification)
+
+Because progressive disclosure keeps each skill's startup footprint small, it's tempting to install 50 or 100 skills and let the agent sort it out. In practice, **routing accuracy drops well before you hit raw context limits**.
+
+Every skill you keep enabled adds another candidate to the agent's routing table. As that list grows, three failure modes appear:
+
+- **Skill misidentification (semantic overlap):** When two skills cover adjacent territory — say, a *Gmail helper*, a *Customer outreach* skill, and a *Meeting negotiator* — the model struggles to pick the right one, triggers the wrong playbook, or skips skills altogether.
+- **Prompt budget truncation:** Runtimes cap how much skill metadata goes into the system prompt. For example, OpenClaw enforces `maxSkillsPromptChars` (defaulting to 30,000 characters); once you exceed it, skills at the end of the alphabetical list can be silently dropped from discovery.
+- **Monolith bleed & tool drift:** Oversized skills that span unrelated domains or compete across dozens of similar tool schemas increase parameter guessing and instruction drift.
+
+> **⚠️ Recommended Active Skill Limits**
+>
+> To keep skill identification crisp and avoid routing misfires in a single workspace:
+>
+> - **5–15 active skills (sweet spot):** Ideal for everyday workflows — high routing accuracy, minimal token overhead, and clear boundaries between capabilities.
+> - **Up to ~15–20 skills (manageable ceiling):** Works reliably if every skill has a distinct, single-responsibility scope and non-overlapping description.
+> - **25–30+ model-routed skills (danger zone):** Misidentification rates, hesitation, and silent prompt-budget truncation climb sharply in a flat list unless you scope or gate them.
+
+> **💡 How to Scale Beyond 20 Skills Without Misrouting**
+>
+> - **Stick to single responsibility:** One skill should own one clean workflow — avoid "do-everything" monolith skills.
+> - **Write descriptions as routing specs:** State *what* the skill does, *when* to trigger it, and explicitly *when NOT to use it* to separate neighboring skills.
+> - **Scope skills by workspace/project:** Keep 5–10 core skills global and mount specialized skills only inside the repositories or environments where they belong.
+> - **Gate rare or risky skills manually:** Set frontmatter flags like `disable-model-invocation: true` for workflows you only want triggered via explicit slash commands (`/skill-name`), removing them from autonomous routing noise.
+> - **Prune and merge regularly:** Whenever two skills fight over the same prompt, merge them or sharpen their boundary before adding another.
+
+> "A great agent setup isn't measured by how many skills you've installed — it's measured by how reliably the right skill fires on the first try."
